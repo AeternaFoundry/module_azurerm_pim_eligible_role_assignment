@@ -30,5 +30,14 @@ resource "azurerm_pim_eligible_role_assignment" "pim_eligible_role_assignments" 
       system = ticket.value.system
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
