@@ -71,7 +71,7 @@ EOT
         v.condition_version == null || (contains(["2.0"], v.condition_version))
       )
     ])
-    error_message = "must be one of: 2.0"
+    error_message = "must be one of: \"2.0\""
   }
   # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
